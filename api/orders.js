@@ -196,6 +196,60 @@ module.exports = async function handler(req, res) {
     return;
   }
 
+  if (action === "clear") {
+    if (!hasBlob()) {
+      json(res, 503, {
+        ok: false,
+        error: "blob_required",
+        message: "Blob Store Vercel requis pour gérer les commandes.",
+      });
+      return;
+    }
+    const empty = await writeOrdersBlob({ version: 1, orders: [] });
+    json(res, 200, {
+      ok: true,
+      ...empty,
+      message: "Toutes les commandes ont été supprimées.",
+    });
+    return;
+  }
+
+  if (action === "delete") {
+    if (!hasBlob()) {
+      json(res, 503, {
+        ok: false,
+        error: "blob_required",
+        message: "Blob Store Vercel requis pour gérer les commandes.",
+      });
+      return;
+    }
+    const ids = Array.isArray(body.ids)
+      ? body.ids.map((id) => String(id || "").trim()).filter(Boolean)
+      : body.id
+        ? [String(body.id).trim()]
+        : [];
+    if (!ids.length) {
+      json(res, 400, { ok: false, error: "missing_id" });
+      return;
+    }
+    const idSet = new Set(ids);
+    const store = await readOrdersBlob();
+    const before = store.orders.length;
+    store.orders = store.orders.filter((o) => o && !idSet.has(o.id));
+    const removed = before - store.orders.length;
+    await writeOrdersBlob(store);
+    json(res, 200, {
+      ok: true,
+      removed,
+      ...store,
+      message:
+        removed > 0
+          ? `${removed} commande${removed > 1 ? "s" : ""} supprimée${removed > 1 ? "s" : ""}.`
+          : "Aucune commande correspondante.",
+    });
+    return;
+  }
+
   if (action === "previewEmails") {
     const to = String(body.to || "").trim();
     if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
