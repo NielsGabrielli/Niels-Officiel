@@ -1401,8 +1401,67 @@ async function wireSalonGallery() {
     .catch(() => {});
 }
 
-/* ── Discographie : vinyle piloté par interaction embed (play/pause) ── */
+/* ── Discographie : contenu + vinyle ── */
 const vinylPlayback = { setPlaying: null, toggle: null };
+
+const DISCO_DEFAULTS = {
+  title: "Live session 2025",
+  year: "2025",
+  tag: "EP",
+  coverImage: "assets/rondelle-niels-ep.webp",
+  coverAlt: "Pochette vinyle — Live session 2025",
+  embedUrl:
+    "https://open.spotify.com/embed/artist/5C0d46d4MEqwlUAzIjceqD?utm_source=generator",
+  spotifyUrl: "https://open.spotify.com/artist/5C0d46d4MEqwlUAzIjceqD",
+  seeMoreUrl:
+    "https://open.spotify.com/intl-fr/artist/5C0d46d4MEqwlUAzIjceqD",
+};
+
+async function loadDiscographyData() {
+  try {
+    const apiRes = await fetch("/api/discography", { cache: "no-store" });
+    if (apiRes.ok) {
+      const data = await apiRes.json();
+      if (data && typeof data === "object" && data.coverImage) return data;
+    }
+  } catch (_) {}
+  try {
+    const res = await fetch("./assets/discography.json", { cache: "no-store" });
+    if (res.ok) return await res.json();
+  } catch (_) {}
+  return DISCO_DEFAULTS;
+}
+
+function applyDiscography(data) {
+  const d = data && typeof data === "object" ? data : DISCO_DEFAULTS;
+  const cover = $("#discoCoverArt");
+  const tag = $("#discoTag");
+  const title = $("#discoTitleText");
+  const year = $("#discoYearText");
+  const embed = $("#discoEmbedFrame");
+  const fallback = $("#discoSpotifyFallback");
+  const seeMore = $("#discoSeeMoreLink");
+
+  if (cover) {
+    if (d.coverImage) cover.src = d.coverImage;
+    if (d.coverAlt) cover.alt = d.coverAlt;
+  }
+  if (tag && d.tag) tag.textContent = d.tag;
+  if (title && d.title) title.textContent = d.title;
+  if (year && d.year) year.textContent = d.year;
+  if (embed && d.embedUrl) embed.src = d.embedUrl;
+  if (fallback && (d.spotifyUrl || d.seeMoreUrl)) {
+    fallback.href = d.spotifyUrl || d.seeMoreUrl;
+  }
+  if (seeMore && (d.seeMoreUrl || d.spotifyUrl)) {
+    seeMore.href = d.seeMoreUrl || d.spotifyUrl;
+  }
+}
+
+async function wireDiscographyContent() {
+  const data = await loadDiscographyData();
+  applyDiscography(data);
+}
 
 function wireDiscographyVinyl() {
   const disc = $("#vinylDisc");
@@ -1507,6 +1566,7 @@ window.addEventListener("load", () => {
   wireSalonGallery();
   wireConcerts();
   wireShop();
+  wireDiscographyContent();
   wireDiscographyVinyl();
   wireDiscographyEmbedPlayToggle();
   wireDiscographySpotifyPlaybackMessages();

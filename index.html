@@ -212,15 +212,16 @@
         <div class="container discography">
           <div class="discography__head">
             <h2 class="section__title">Discographie</h2>
-            <a class="btn btn--ghost" href="https://open.spotify.com/intl-fr/artist/5C0d46d4MEqwlUAzIjceqD" target="_blank" rel="noopener noreferrer" aria-label="Voir plus de sorties sur Spotify">Voir plus</a>
+            <a class="btn btn--ghost" id="discoSeeMoreLink" href="https://open.spotify.com/intl-fr/artist/5C0d46d4MEqwlUAzIjceqD" target="_blank" rel="noopener noreferrer" aria-label="Voir plus de sorties sur Spotify">Voir plus</a>
           </div>
 
           <div class="discography__grid">
             <div class="album reveal" aria-label="Visuel EP/Album">
               <div class="album__cover">
-                <span class="album__tag">EP</span>
+                <span class="album__tag" id="discoTag">EP</span>
                 <div id="vinylDisc" class="vinyl-disc">
                   <img
+                    id="discoCoverArt"
                     class="vinyl-disc__art"
                     src="assets/rondelle-niels-ep.webp"
                     alt="Pochette vinyle — Live session 2025"
@@ -238,16 +239,16 @@
                     <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
                     <circle cx="12" cy="12" r="6" stroke-dasharray="6 6"></circle>
                   </svg>
-                  Live session 2025
+                  <span id="discoTitleText">Live session 2025</span>
                 </div>
-                <div class="album__year">2025</div>
+                <div class="album__year" id="discoYearText">2025</div>
               </div>
             </div>
 
             <div class="player reveal" aria-label="Lecteur Spotify officiel">
-              <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/5C0d46d4MEqwlUAzIjceqD?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              <iframe id="discoEmbedFrame" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/5C0d46d4MEqwlUAzIjceqD?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
               <p class="fineprint body--muted" style="margin: 10px 2px 0;">
-                Le lecteur ne répond pas ? <a href="https://open.spotify.com/artist/5C0d46d4MEqwlUAzIjceqD" target="_blank" rel="noopener noreferrer">Ouvrir sur Spotify</a>.
+                Le lecteur ne répond pas ? <a id="discoSpotifyFallback" href="https://open.spotify.com/artist/5C0d46d4MEqwlUAzIjceqD" target="_blank" rel="noopener noreferrer">Ouvrir sur Spotify</a>.
               </p>
             </div>
           </div>

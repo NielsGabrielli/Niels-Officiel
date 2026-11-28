@@ -975,18 +975,59 @@
     <!-- Discographie Tab -->
     <div id="tab-discographie" class="tab-content">
       <div class="admin-card">
-        <h3>Dernière Sortie Principale</h3>
-        <div class="form-group">
-          <label class="form-label">Titre de la sortie</label>
-          <input type="text" class="form-input" value="Titre de la sortie" />
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; justify-content:space-between;">
+          <div>
+            <h3 style="margin:0;">Section Discographie</h3>
+            <p style="margin:8px 0 0; font-size:13px; color:rgba(255,255,255,.55); max-width:56ch; line-height:1.55;">
+              Mets à jour le <strong style="color:rgba(229,210,187,.9);">vinyle qui tourne</strong> (image ronde) et le <strong style="color:rgba(229,210,187,.9);">lecteur Spotify</strong> de la homepage.
+            </p>
+          </div>
+          <button type="button" class="btn-save" id="discoPublishBtn">Publier</button>
+        </div>
+        <p id="discoHint" style="margin:14px 0 0; font-size:12px; color:rgba(255,255,255,.45);"></p>
+
+        <div style="display:grid; grid-template-columns:minmax(140px,180px) 1fr; gap:20px; margin-top:22px; align-items:start;">
+          <div>
+            <div id="discoCoverPreview" style="width:160px; height:160px; border-radius:50%; overflow:hidden; border:1px solid rgba(229,210,187,.25); background:rgba(0,0,0,.35);">
+              <img id="discoCoverImg" src="assets/rondelle-niels-ep.webp" alt="" style="width:100%; height:100%; object-fit:cover; display:block;" />
+            </div>
+            <label class="action-btn" style="display:inline-flex; margin-top:12px; cursor:pointer;">
+              Changer l’image
+              <input type="file" id="discoCoverFile" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" hidden />
+            </label>
+          </div>
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="discoTitle">Titre sous le vinyle</label>
+              <input type="text" class="form-input" id="discoTitle" placeholder="Live session 2025" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group">
+                <label class="form-label" for="discoYear">Année</label>
+                <input type="text" class="form-input" id="discoYear" placeholder="2025" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="discoTag">Badge (ex. EP)</label>
+                <input type="text" class="form-input" id="discoTag" placeholder="EP" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="discoCoverAlt">Texte alternatif de l’image</label>
+              <input type="text" class="form-input" id="discoCoverAlt" placeholder="Pochette vinyle — …" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:8px;">
+          <label class="form-label" for="discoEmbed">Embed Spotify</label>
+          <textarea class="form-input" id="discoEmbed" rows="3" placeholder="Colle l’URL Spotify (album / artiste / titre) ou le code iframe embed…"></textarea>
+          <p style="margin:8px 0 0; font-size:12px; color:rgba(255,255,255,.4); line-height:1.45;">
+            Accepte une URL <code style="font-size:11px;">open.spotify.com/…</code> ou un iframe complet. Conversion automatique en lecteur embarqué.
+          </p>
         </div>
         <div class="form-group">
-          <label class="form-label">Année / Tag</label>
-          <input type="text" class="form-input" value="2026 - EP" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Lien d'intégration Lecteur (Embed Spotify/Apple)</label>
-          <textarea class="form-input" placeholder="<iframe src='...'></iframe>"></textarea>
+          <label class="form-label" for="discoSeeMore">Lien « Voir plus »</label>
+          <input type="url" class="form-input" id="discoSeeMore" placeholder="https://open.spotify.com/…" />
         </div>
       </div>
     </div>
@@ -1323,6 +1364,7 @@
           const targetId = item.getAttribute('data-target');
           document.getElementById(targetId).classList.add('active');
           if (targetId === 'tab-commandes') loadOrdersAdmin();
+          if (targetId === 'tab-discographie') loadDiscographyAdmin();
         });
       });
 
@@ -2687,6 +2729,133 @@
           updateDashboardShopStats();
           saveShopAdminToStorage();
         });
+      });
+
+      let discoCoverUrl = 'assets/rondelle-niels-ep.webp';
+
+      function setDiscoHint(msg, isError) {
+        const hint = document.getElementById('discoHint');
+        if (!hint) return;
+        hint.textContent = msg || '';
+        hint.style.color = isError ? '#ff8a8a' : 'rgba(255,255,255,.45)';
+      }
+
+      function fillDiscographyForm(data) {
+        const d = data && typeof data === 'object' ? data : {};
+        discoCoverUrl = String(d.coverImage || 'assets/rondelle-niels-ep.webp').trim();
+        const img = document.getElementById('discoCoverImg');
+        if (img) img.src = discoCoverUrl;
+        const title = document.getElementById('discoTitle');
+        const year = document.getElementById('discoYear');
+        const tag = document.getElementById('discoTag');
+        const alt = document.getElementById('discoCoverAlt');
+        const embed = document.getElementById('discoEmbed');
+        const seeMore = document.getElementById('discoSeeMore');
+        if (title) title.value = d.title || '';
+        if (year) year.value = d.year || '';
+        if (tag) tag.value = d.tag || '';
+        if (alt) alt.value = d.coverAlt || '';
+        if (embed) embed.value = d.embedUrl || '';
+        if (seeMore) seeMore.value = d.seeMoreUrl || d.spotifyUrl || '';
+      }
+
+      function collectDiscographyPayload() {
+        return {
+          version: 1,
+          title: document.getElementById('discoTitle')?.value || '',
+          year: document.getElementById('discoYear')?.value || '',
+          tag: document.getElementById('discoTag')?.value || '',
+          coverImage: discoCoverUrl,
+          coverAlt: document.getElementById('discoCoverAlt')?.value || '',
+          embedUrl: document.getElementById('discoEmbed')?.value || '',
+          seeMoreUrl: document.getElementById('discoSeeMore')?.value || '',
+        };
+      }
+
+      async function loadDiscographyAdmin() {
+        setDiscoHint('Chargement…');
+        let data = null;
+        try {
+          const res = await fetch('/api/discography', { cache: 'no-store', credentials: 'same-origin' });
+          if (res.ok) data = await res.json();
+        } catch (_) {}
+        if (!data || typeof data !== 'object') {
+          try {
+            const res = await fetch('./assets/discography.json', { cache: 'no-store' });
+            if (res.ok) data = await res.json();
+          } catch (_) {}
+        }
+        fillDiscographyForm(data || {});
+        setDiscoHint(data?.updatedAt
+          ? `Dernière publication : ${new Date(data.updatedAt).toLocaleString('fr-FR')}`
+          : 'Prêt à publier.');
+      }
+
+      async function uploadDiscoCoverFile(file) {
+        const prepared = await prepareShopImageFile(file);
+        const dataBase64 = await fileToBase64(prepared);
+        const res = await fetch('/api/discography', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            action: 'uploadImage',
+            fileName: prepared.name || 'cover.jpg',
+            contentType: prepared.type || 'image/jpeg',
+            dataBase64,
+          }),
+        });
+        let data = {};
+        try { data = await res.json(); } catch (_) {}
+        if (!res.ok || !data.ok || !data.url) {
+          const err = new Error(data.message || data.error || 'upload_failed');
+          err.payload = data;
+          throw err;
+        }
+        return data.url;
+      }
+
+      document.getElementById('discoCoverFile')?.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        setDiscoHint(`Téléversement de ${file.name}…`);
+        try {
+          const url = await uploadDiscoCoverFile(file);
+          discoCoverUrl = url;
+          const img = document.getElementById('discoCoverImg');
+          if (img) img.src = url;
+          setDiscoHint('Image mise à jour. Clique sur Publier pour l’afficher sur le site.');
+        } catch (err) {
+          setDiscoHint(err?.payload?.message || err?.message || 'Échec du téléversement.', true);
+        }
+      });
+
+      document.getElementById('discoPublishBtn')?.addEventListener('click', async () => {
+        const btn = document.getElementById('discoPublishBtn');
+        if (btn) btn.disabled = true;
+        setDiscoHint('Publication…');
+        try {
+          const res = await fetch('/api/discography', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ action: 'publish', data: collectDiscographyPayload() }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            setDiscoHint(data.message || data.error || 'Publication impossible.', true);
+            return;
+          }
+          fillDiscographyForm(data.data || collectDiscographyPayload());
+          setDiscoHint(data.data?.updatedAt
+            ? `Publié · ${new Date(data.data.updatedAt).toLocaleString('fr-FR')}`
+            : 'Publié.');
+        } catch (_) {
+          setDiscoHint('Impossible de joindre le serveur.', true);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       });
     }
 
