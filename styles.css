@@ -2287,6 +2287,30 @@ body.newsletter-popup-open{
   color: rgba(229,210,187,.92);
   font-weight: 700;
 }
+.legal-nav{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 28px;
+}
+.legal-nav a{
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(229,210,187,.7);
+  text-decoration: none;
+}
+.legal-nav a[aria-current="page"],
+.legal-nav a:hover{
+  color: var(--cream, #E5D2BB);
+}
+.legal-box{
+  border: 1px solid rgba(229,210,187,.35);
+  padding: 16px 18px;
+  margin: 8px 0 0;
+}
+.legal-box p{margin: 0 0 10px}
+.legal-box p:last-child{margin-bottom: 0}
 .legal-page__updated{
   margin-top: 24px;
 }

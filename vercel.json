@@ -6,6 +6,10 @@
     { "source": "/boutique.html", "destination": "/boutique", "permanent": true },
     { "source": "/mentions-legales.html", "destination": "/mentions-legales", "permanent": true },
     { "source": "/confidentialite.html", "destination": "/confidentialite", "permanent": true },
+    { "source": "/cgu.html", "destination": "/cgu", "permanent": true },
+    { "source": "/cgv.html", "destination": "/cgv", "permanent": true },
+    { "source": "/cookies.html", "destination": "/cookies", "permanent": true },
+    { "source": "/retractation.html", "destination": "/retractation", "permanent": true },
     { "source": "/confirmation.html", "destination": "/confirmation", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true }
   ],
@@ -14,6 +18,10 @@
     { "source": "/boutique", "destination": "/boutique.html" },
     { "source": "/mentions-legales", "destination": "/mentions-legales.html" },
     { "source": "/confidentialite", "destination": "/confidentialite.html" },
+    { "source": "/cgu", "destination": "/cgu.html" },
+    { "source": "/cgv", "destination": "/cgv.html" },
+    { "source": "/cookies", "destination": "/cookies.html" },
+    { "source": "/retractation", "destination": "/retractation.html" },
     { "source": "/confirmation", "destination": "/confirmation.html" }
   ],
   "headers": [

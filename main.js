@@ -210,7 +210,7 @@ function ensureCookieConsentUi() {
           <p class="cookie-banner__text" id="cookieBannerDesc">
             Nous utilisons des cookies nécessaires au fonctionnement du site, et — uniquement avec votre accord —
             des cookies de mesure d’audience et de marketing.
-            <a class="cookie-banner__link" href="/confidentialite">Politique de confidentialité</a>
+            <a class="cookie-banner__link" href="/cookies">Politique de cookies</a>
           </p>
         </div>
         <div class="cookie-banner__actions">

@@ -6,6 +6,10 @@ module.exports = {
     "./admin.html",
     "./mentions-legales.html",
     "./confidentialite.html",
+    "./cgu.html",
+    "./cgv.html",
+    "./cookies.html",
+    "./retractation.html",
     "./main.js",
   ],
   theme: {
