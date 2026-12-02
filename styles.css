@@ -1597,6 +1597,51 @@ body.shop-modal-open{
   padding-top: 18px;
 }
 
+/* Remonter en haut */
+.to-top{
+  position: fixed;
+  right: 18px;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 75;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(229,210,187,.38);
+  background: rgba(13,13,13,.78);
+  color: #E5D2BB;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .25s ease, transform .25s ease, background .2s ease, border-color .2s ease, color .2s ease;
+  backdrop-filter: blur(10px);
+}
+.to-top.is-visible{
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.to-top:hover{
+  background: #D05033;
+  border-color: #D05033;
+  color: #fff;
+}
+body.newsletter-popup-open .to-top,
+body.cookie-prefs-open .to-top{
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 720px){
+  .to-top{
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
 /* Consentement cookies (CMP) */
 .cookie-banner{
   position: fixed;

@@ -1553,8 +1553,39 @@ function wireDiscographySpotifyPlaybackMessages() {
   });
 }
 
+function wireToTop() {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "to-top";
+  btn.id = "toTop";
+  btn.setAttribute("aria-label", "Remonter en haut");
+  btn.innerHTML =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>';
+  document.body.appendChild(btn);
+
+  const place = () => {
+    const banner = document.getElementById("cookieBanner");
+    const bannerOpen =
+      banner && !banner.hidden && banner.classList.contains("is-visible");
+    const lift = bannerOpen ? banner.offsetHeight + 12 : 0;
+    btn.style.bottom = `calc(${22 + lift}px + env(safe-area-inset-bottom, 0px))`;
+    const show = window.scrollY > 420;
+    btn.classList.toggle("is-visible", show);
+    btn.tabIndex = show ? 0 : -1;
+  };
+
+  place();
+  window.addEventListener("scroll", place, { passive: true });
+  window.addEventListener("resize", place);
+  btn.addEventListener("click", () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+}
+
 window.addEventListener("load", () => {
   setHeaderElevation();
+  wireToTop();
   wireForms();
   wireCookieAndNewsletterPopup();
   wireBurger();
