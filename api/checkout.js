@@ -74,6 +74,12 @@ function findProduct(shop, productId) {
   return products.find((p) => p && String(p.id) === String(productId)) || null;
 }
 
+function isCdProduct(product) {
+  const type = String(product?.type || "").toLowerCase();
+  const title = String(product?.title || "");
+  return type === "musique" || type === "cd" || /\bcd\b/i.test(title);
+}
+
 function productImageUrls(product) {
   const images = Array.isArray(product.images)
     ? product.images.map((u) => String(u || "").trim()).filter(Boolean)
@@ -176,6 +182,23 @@ module.exports = async function handler(req, res) {
       shipping_address_collection: {
         allowed_countries: ["FR", "BE", "CH", "LU", "MC", "DE", "IT", "ES", "PT", "GB", "CA"],
       },
+      ...(isCdProduct(product)
+        ? {
+            shipping_options: [
+              {
+                shipping_rate_data: {
+                  type: "fixed_amount",
+                  fixed_amount: { amount: 400, currency },
+                  display_name: "La Poste",
+                  delivery_estimate: {
+                    minimum: { unit: "business_day", value: 4 },
+                    maximum: { unit: "business_day", value: 10 },
+                  },
+                },
+              },
+            ],
+          }
+        : {}),
       line_items: [
         {
           quantity: 1,
