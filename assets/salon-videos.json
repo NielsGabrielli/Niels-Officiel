@@ -1,8 +1,14 @@
 {
   "channelId": "UC2kQJLBeSQ5dcpI1VsUkMAQ",
   "channelUrl": "https://www.youtube.com/@niels.officiel/videos",
-  "updatedAt": "2026-12-23T14:07:30.964Z",
+  "updatedAt": "2026-12-24T14:10:05.501Z",
   "videos": [
+    {
+      "id": "YQ-RYjw6S2U",
+      "title": "Bourvil - La tendresse (Aimée de La Salle Feat. Niels)",
+      "thumbnail": "https://i2.ytimg.com/vi/YQ-RYjw6S2U/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=YQ-RYjw6S2U"
+    },
     {
       "id": "STj3xOnPBGk",
       "title": "Aimée de La Salle  - Dans Mon Salon (La tendresse - Bourvil)",
